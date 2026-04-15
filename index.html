@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Customer Exit Prediction System</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .fade { animation: fadeIn 0.6s ease-in-out; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-gray-900 to-black text-white font-sans">
+
+<div class="h-screen flex flex-col justify-between">
+
+  <!-- Header -->
+  <div class="text-center p-4 text-xl font-semibold">
+    🎯 Customer Exit Prediction & Prevention System
+  </div>
+
+  <!-- Slide Container -->
+  <div id="slides" class="flex-1 flex items-center justify-center text-center p-10">
+    <div class="max-w-4xl fade">
+      <h1 id="title" class="text-5xl font-bold mb-6"></h1>
+      <p id="content" class="text-xl leading-relaxed"></p>
+    </div>
+  </div>
+
+  <!-- Footer Controls -->
+  <div class="flex justify-between items-center p-6">
+    <button onclick="prevSlide()" class="bg-blue-600 hover:bg-blue-700 px-6 py-2 rounded-xl">⬅ Previous</button>
+    <span id="slideNumber" class="text-sm opacity-70"></span>
+    <button onclick="nextSlide()" class="bg-green-600 hover:bg-green-700 px-6 py-2 rounded-xl">Next ➡</button>
+  </div>
+
+</div>
+
+<script>
+const slides = [
+  {
+    title: "Customer Exit Prediction System",
+    content: "A Full-Stack intelligent system to predict and prevent customer churn in real-time using Machine Learning and user behavior tracking."
+  },
+  {
+    title: "Problem Statement",
+    content: "Users leave digital platforms silently without completing actions. Traditional systems detect churn too late, resulting in loss of customers."
+  },
+  {
+    title: "Existing System Limitations",
+    content: "Reactive systems, no real-time insights, poor personalization, delayed action, and low prediction accuracy."
+  },
+  {
+    title: "Proposed Solution",
+    content: "A real-time system that tracks behavior, predicts exit probability instantly, and triggers preventive actions like offers or alerts."
+  },
+  {
+    title: "System Architecture",
+    content: "Frontend (User Tracking) → Backend (API) → ML Model (Prediction) → Action Engine (Alerts/Offers)."
+  },
+  {
+    title: "Technology Stack",
+    content: "Frontend: React | Backend: Node.js | Database: MongoDB | ML: Python (Scikit-learn) | Real-time: WebSockets"
+  },
+  {
+    title: "Key Features",
+    content: "Real-time tracking, churn prediction, dashboard analytics, automated intervention, and personalized user engagement."
+  },
+  {
+    title: "Machine Learning Model",
+    content: "Uses Logistic Regression / Random Forest to analyze behavior patterns and predict churn probability with high accuracy."
+  },
+  {
+    title: "Advantages",
+    content: "Proactive approach, improved retention, better user experience, faster decision-making, and data-driven insights."
+  },
+  {
+    title: "Future Scope",
+    content: "AI chatbots, deep learning models, cross-platform tracking, and advanced personalization systems."
+  },
+  {
+    title: "Conclusion",
+    content: "This system transforms traditional analytics into a smart, real-time, action-driven platform to retain customers effectively."
+  }
+];
+
+let currentSlide = 0;
+
+function showSlide() {
+  const slide = slides[currentSlide];
+  document.getElementById("title").innerText = slide.title;
+  document.getElementById("content").innerText = slide.content;
+  document.getElementById("slideNumber").innerText = `Slide ${currentSlide + 1} / ${slides.length}`;
+}
+
+function nextSlide() {
+  if (currentSlide < slides.length - 1) {
+    currentSlide++;
+    showSlide();
+  }
+}
+
+function prevSlide() {
+  if (currentSlide > 0) {
+    currentSlide--;
+    showSlide();
+  }
+}
+
+// Keyboard support
+window.addEventListener("keydown", (e) => {
+  if (e.key === "ArrowRight") nextSlide();
+  if (e.key === "ArrowLeft") prevSlide();
+});
+
+showSlide();
+</script>
+
+</body>
+</html>
